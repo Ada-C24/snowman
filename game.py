@@ -20,7 +20,32 @@ def snowman(snowman_word):
     If the player wins and, 
     'Sorry, you lose! The word was {snowman_word}' if the player loses
     """
-    pass
+    # random_word_generator = RandomWord()
+    # snowman_word = random_word_generator.word(
+    # word_min_length=SNOWMAN_MIN_WORD_LENGTH, 
+    # word_max_length=SNOWMAN_MAX_WORD_LENGTH)
+    # print(snowman_word)
+
+    print("* LETS PLAY SNOWMAN ! *")
+
+    MAX_WRONG_GUESSES = len(snowman_word)    
+    correct_guesses_list = []
+    wrong_guesses_list = []
+    while len(wrong_guesses_list) < MAX_WRONG_GUESSES:
+        user_input = get_letter_from_user(wrong_guesses_list, correct_guesses_list)
+        if user_input in snowman_word:
+            print("You guessed a letter that's in the word!")
+            correct_guesses_list.append(user_input)
+            print_word_progress_string(snowman_word, correct_guesses_list)
+        else: 
+            print (f"The letter {user_input} is not in the word")
+            wrong_guesses_list.append(user_input)
+            print_snowman_graphic(len(wrong_guesses_list))
+        
+        if all(letter in correct_guesses_list for letter in snowman_word) :
+            print('Congratulations, you win!')
+            return 
+    print(f'Sorry, you lose! The word was {snowman_word}')
 
 
 def print_snowman_graphic(wrong_guesses_count):
