@@ -2,6 +2,7 @@ SNOWMAN_MIN_WORD_LENGTH = 5
 SNOWMAN_MAX_WORD_LENGTH = 8
 SNOWMAN_MAX_WRONG_GUESSES = 7
 
+
 SNOWMAN_GRAPHIC = [
     '*   *   *  ',
     ' *   _ *   ',
@@ -20,7 +21,41 @@ def snowman(snowman_word):
     If the player wins and, 
     'Sorry, you lose! The word was {snowman_word}' if the player loses
     """
-    pass
+    print("\n--------Let's play Snowman game!--------\n")
+
+
+    # Track which letters in the word have been guessed correctly. 
+    correct_letter_guess_statuses = build_letter_status_dict(snowman_word)
+    # Track letters the player guessed letters are not in the word. 
+    wrong_guesses_list = []
+    
+    # Keep playing until the player guesses the word correctly or runs out of tries. 
+    while len(wrong_guesses_list) < SNOWMAN_MAX_WRONG_GUESSES:
+
+        # Check if a player guessed the word, then print the congrats message
+        if is_word_guessed(snowman_word, correct_letter_guess_statuses):
+            print("Congratulations, you win!")
+            print_word_progress_string(snowman_word, correct_letter_guess_statuses)
+            return 
+        
+        user_input = get_letter_from_user(correct_letter_guess_statuses, wrong_guesses_list)
+
+        if user_input in correct_letter_guess_statuses:
+            print(f"You guessed a letter! {user_input} is in the word!\n")
+            correct_letter_guess_statuses[user_input] = True
+        else: 
+            print(f"\nYou guessed it wrong. The letter, {user_input} is NOT in the word!\n")
+            wrong_guesses_list.append(user_input)
+            print(f"You have {SNOWMAN_MAX_WRONG_GUESSES - len(wrong_guesses_list)} tries left.\n")
+
+        # Print snowman, word progress and wrong guesses after each turn. 
+        print_snowman_graphic(len(wrong_guesses_list))
+        print_word_progress_string(snowman_word, correct_letter_guess_statuses)
+        print(f"\nWrong guesses: {", ".join(wrong_guesses_list)}\n")
+        print("=====================================")
+
+    # End message.
+    print(f"Sorry, you lose! The word was {snowman_word}")
 
 
 def print_snowman_graphic(wrong_guesses_count):
